@@ -1,0 +1,64 @@
+
+import java.util.*;
+
+class BellmanFord {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+
+        int n, src;
+        int d[][];
+
+        System.out.println("Enter number of vertices:");
+        n = sc.nextInt();
+
+        d = new int[n][n];
+
+        System.out.println("Enter cost matrix:");
+        for(int i=0; i<n; i++) {
+            for(int j=0; j<n; j++) {
+                d[i][j] = sc.nextInt();
+            }
+        }
+
+        System.out.println("Enter source vertex:");
+        src = sc.nextInt();
+
+        int dist[] = new int[n];
+        Arrays.fill(dist, 999);
+        dist[src] = 0;
+
+        // Bellman-Ford algorithm
+        for(int k=1; k<n; k++) {
+            for(int i=0; i<n; i++) {
+                for(int j=0; j<n; j++) {
+                    if(d[i][j] != 999 &&
+                       dist[i] != 999 &&
+                       dist[i] + d[i][j] < dist[j]) {
+
+                        dist[j] = dist[i] + d[i][j];
+                    }
+                }
+            }
+        }
+
+        // Negative cycle detection
+        for(int i=0; i<n; i++) {
+            for(int j=0; j<n; j++) {
+                if(d[i][j] != 999 &&
+                   dist[i] != 999 &&
+                   dist[i] + d[i][j] < dist[j]) {
+                    System.out.println("Negative cycle exists");
+                    return;
+                }
+            }
+        }
+
+        System.out.println("Shortest distances:");
+
+        for(int i=0; i<n; i++) {
+            System.out.println("To " + i + " = " + dist[i]);
+        }
+
+        sc.close();
+    }
+}
