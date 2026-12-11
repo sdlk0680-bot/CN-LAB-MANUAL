@@ -1,0 +1,33 @@
+
+import java.util.Scanner;
+import java.math.BigInteger;
+
+public class RSA3 {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int p = 3, q = 11;
+        int n = p * q;
+        int phi = (p - 1) * (q - 1);
+
+        int e = 3, d = 7;
+
+        System.out.println("Enter message:");
+        int msg = sc.nextInt();
+
+        BigInteger m = BigInteger.valueOf(msg);
+        BigInteger N = BigInteger.valueOf(n);
+
+        BigInteger encrypted =
+            m.modPow(BigInteger.valueOf(e), N);
+
+        BigInteger decrypted =
+            encrypted.modPow(BigInteger.valueOf(d), N);
+
+        System.out.println("Encrypted: " + encrypted);
+        System.out.println("Decrypted: " + decrypted);
+
+        sc.close();
+    }
+}
